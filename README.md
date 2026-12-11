@@ -152,5 +152,11 @@ acciones fijadas por SHA. Tiene dos trabajos, y los dos son la corrida de contro
 | `documentacion` | El guion [`.github/scripts/verificar.py`](.github/scripts/verificar.py): enlaces internos que resuelven (fuera de `PROMPTs/`) y forma de la `ia-db` según el Profile `Knowledge-Indexing` —entrada única con manifiesto y versión, índices `NN_` con título numerado y cabecera— | Un enlace interno roto o una cabecera incompleta |
 | `controles` | Archivos de secretos y patrones de token en todo el repositorio; forma de la `ia-db` (manifiesto, blockquote, «Fuentes»); el SHA completo de la revisión indexada en el «Alcance» del manifiesto; y `verificar_ia_db.py` (de `hdcm-dev/IA.Prompts`, fijado a un commit) contra `hdcm-dev/Lab-Geometria` en ese SHA | Un secreto o token, un índice sin «Fuentes», un manifiesto sin SHA, o una cita rota o fuera de rango, una remisión rota o un secreto en la base. La cobertura y el tamaño sólo avisan |
 
-El trabajo `controles` lo agregó, el 2026-12-10, la unidad que regeneró la `ia-db` 5.0; lo revisó un agente
-distinto del que lo escribió, como pide §3.6 del conocimiento para un cambio en los controles.
+El trabajo `controles` lo agregó, el 2026-12-10, la unidad que regeneró la `ia-db` 5.0, que trae además el trabajo
+`documentacion` y su guion `verificar.py` del pull request #6, que no se había fusionado. Los dos trabajos y el guion los
+revisó un agente distinto del que los escribió, como pide §3.6 del conocimiento para un cambio en los controles.
+
+**Quién revisa un cambio en los controles** (este control y la sección «Entrega»): alguien distinto de quien lo
+escribió, antes de fusionar. Como el repositorio no tiene, además del PO, quien cumpla ese papel, puede hacerlo un
+agente distinto del autor (`Knowledge-Conformacion-Pull-Request-Automatico` §3.6). Sin esa revisión, el cambio es
+reserva y el merge vuelve al PO.
