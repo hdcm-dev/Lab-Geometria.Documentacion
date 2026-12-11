@@ -9,6 +9,41 @@ diferencia se repara acá, nunca al revés.
 
 ---
 
+## 2026-12-10 — `ia-db/` 5.0: regeneración completa sobre `9cc8e3a`, mudanza de `PROMPTs/` y entrega en `main`
+
+### Cambiado
+
+- **`ia-db/` 5.0**, regenerada el 2026-12-10 con `PROMPTs/Indexado/Crear-Indexado.md` sobre Lab-Geometria `main`
+  `9cc8e3a` (PR #273): veintidós archivos de índice, del `00` al `21`. Se conservan los temas del `00` al `19`
+  y se agregan `20` (capa de IA y ensayos) y `21` (docs-as-code, portal y guarda documental), las dos áreas nuevas
+  desde la 4.0. Entre `5f07b12` y `9cc8e3a` hubo 107 commits y 430 archivos cambiados.
+- **Forma vigente del Profile `Knowledge-Indexing`**: cada afirmación cita `ruta/completa#Lx-Ly` del repositorio
+  indexado y cada índice cierra con «Fuentes». La 4.0 no seguía esa forma (cobertura mecánica: 0 %). La 5.0 da
+  4.883 citas sin ninguna rota ni fuera de rango, 268 remisiones sin ninguna rota y cobertura del 100 % de los
+  2.254 archivos de texto, medidas con `verificar_ia_db.py`.
+- **Cómo se hizo** (manifiesto de `ia-db/README.md`): inventario y mapa por script; un escritor y un verificador
+  adversarial por índice (este último contrastó 1.126 afirmaciones con su fuente y corrigió en el lugar 7
+  hallazgos altos, 84 medios y 129 bajos); consolidación del `00` y del `19`; entrada; crítico de la base entera
+  (22 hallazgos, ninguno alto) y corrector.
+- **`PROMPTs/`**: los cambios del dueño en su clon entran a pedido suyo. `PROMPTs/Features/` y `PROMPTs/Fixs/`
+  pasan a `PROMPTs/DEVs/Features/` y `PROMPTs/DEVs/Fixs/` (62 archivos, sólo renombres), y
+  `PROMPTs/Indexado/Crear-Indexado.md` agrega el cierre con changelog, commit y pull request.
+- **`.github/workflows/verificar.yml`**: las acciones quedan fijadas por SHA, sin credenciales persistidas, y se
+  agrega el trabajo `controles` (secretos y tokens, forma de la ia-db, SHA del manifiesto y citas contra
+  `Lab-Geometria` con `verificar_ia_db.py` de `IA.Prompts` fijado a un commit). Lo revisó un agente distinto
+  del autor.
+- **`README.md`**: «Estado del árbol» registra la mudanza ya versionada, y «Control `Verificar`» describe los dos
+  trabajos.
+
+### Decisiones
+
+- **Se integra el PR #6** (que ya integraba al #2): README de entrada, delegación del merge y control
+  `Verificar`. Estaba abierto desde el 2026-11-08, con estado `clean` y el merge reservado al PO porque la
+  delegación todavía no estaba en `main`. Esta unidad lo trae con un merge, sin reescribir su historia, y asienta
+  la delegación en `main` al fusionarse. Los PR #2 y #6 quedan contenidos en este.
+
+---
+
 ## 2026-11-08 — README de entrada y entrega integrada
 
 ### Cambiado
