@@ -113,7 +113,7 @@ Es lo primero que un agente lee para trabajar sobre `Lab-Geometria` sin recorrer
 
 ## Estado del árbol
 
-- **Mudanza sin commitear.** Los prompts de `PROMPTs/Features/` y `PROMPTs/Fixs/` se movieron a `PROMPTs/DEVs/Features/` y `PROMPTs/DEVs/Fixs/`, sin cambios de contenido. Este README describe el árbol nuevo. Siguen con la ruta anterior las líneas de invocación de esos prompts, el índice `16` de la `ia-db/` y las citas de `Lab-Geometria` en `changelog.md`, `src/GeometriaFactory.Web/wwwroot/css/app.css` y `SDD/Maquetas/GeometriaFactory-Web/assets/css/Estilos-Maqueta.css`.
+- **Mudanza de `PROMPTs/` versionada (2026-12-10).** Los prompts de `PROMPTs/Features/` y `PROMPTs/Fixs/` pasaron a `PROMPTs/DEVs/Features/` y `PROMPTs/DEVs/Fixs/` sin cambios de contenido, en la unidad que regeneró la `ia-db` 5.0. Siguen con la ruta anterior las líneas de invocación de esos prompts, que son del dueño y no se editan, y las citas de `Lab-Geometria` en `changelog.md`, `src/GeometriaFactory.Web/wwwroot/css/app.css` y `SDD/Maquetas/GeometriaFactory-Web/assets/css/Estilos-Maqueta.css`, que se corrigen en ese repositorio. La `ia-db/` 5.0 ya no cita esas rutas.
 
 ---
 
@@ -144,7 +144,13 @@ de `Lab-E2E.WebBlazor.Documentacion`. El PO puede cambiarlos editando esta tabla
 ### Control `Verificar`
 
 [`.github/workflows/verificar.yml`](.github/workflows/verificar.yml) corre en cada pull request y en
-cada push a `main` el guion [`.github/scripts/verificar.py`](.github/scripts/verificar.py): enlaces
-internos que resuelven (fuera de `PROMPTs/`) y forma de la `ia-db` según el Profile
-`Knowledge-Indexing` —entrada única con manifiesto y versión, índices `NN_` con título numerado y
-cabecera—. Es la corrida de controles que la guarda G3 lee.
+cada push a `main`, en runners de GitHub (el repositorio es público), con permiso de sólo lectura y las
+acciones fijadas por SHA. Tiene dos trabajos, y los dos son la corrida de controles que la guarda G3 lee:
+
+| Trabajo | Qué comprueba | Falla si |
+| --- | --- | --- |
+| `documentacion` | El guion [`.github/scripts/verificar.py`](.github/scripts/verificar.py): enlaces internos que resuelven (fuera de `PROMPTs/`) y forma de la `ia-db` según el Profile `Knowledge-Indexing` —entrada única con manifiesto y versión, índices `NN_` con título numerado y cabecera— | Un enlace interno roto o una cabecera incompleta |
+| `controles` | Archivos de secretos y patrones de token en todo el repositorio; forma de la `ia-db` (manifiesto, blockquote, «Fuentes»); el SHA completo de la revisión indexada en el «Alcance» del manifiesto; y `verificar_ia_db.py` (de `hdcm-dev/IA.Prompts`, fijado a un commit) contra `hdcm-dev/Lab-Geometria` en ese SHA | Un secreto o token, un índice sin «Fuentes», un manifiesto sin SHA, o una cita rota o fuera de rango, una remisión rota o un secreto en la base. La cobertura y el tamaño sólo avisan |
+
+El trabajo `controles` lo agregó, el 2026-12-10, la unidad que regeneró la `ia-db` 5.0; lo revisó un agente
+distinto del que lo escribió, como pide §3.6 del conocimiento para un cambio en los controles.
